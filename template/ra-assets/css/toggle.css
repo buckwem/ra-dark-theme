@@ -1,22 +1,26 @@
-/* RA Dark Theme switch: 18-pixel icons with a 44-pixel pointer target. */
-.ra-title-tools {
+/* Place the controls directly beneath the start of the title. */
+.ra-title-tools { margin: 20px 0 0 120px; }
+.ra-title-tools #ramblerstitle { margin: 0; }
+#ra-header-controls {
+  --ra-control-size: 24px;
+  --ra-control-icon-size: 12px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 20px 0 0 120px;
+  gap: 8px;
+  margin-top: 4px;
 }
-.ra-title-tools #ramblerstitle { margin: 0; }
 #ra-theme-toggle {
+  box-sizing: border-box;
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   vertical-align: middle;
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  min-height: 32px;
+  width: var(--ra-control-size, 32px);
+  height: var(--ra-control-size, 32px);
+  min-width: var(--ra-control-size, 32px);
+  min-height: var(--ra-control-size, 32px);
   margin: 0;
   padding: 6px;
   color: #173c2a;
@@ -26,7 +30,7 @@
   cursor: pointer;
   line-height: 1;
 }
-#ra-theme-toggle svg { display: block; width: 18px; height: 18px; flex: none; }
+#ra-theme-toggle svg { display: block; width: var(--ra-control-icon-size, 18px); height: var(--ra-control-icon-size, 18px); flex: none; }
 /* Keep the pointer/touch target generous around the smaller visible button. */
 #ra-theme-toggle::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 #ra-theme-toggle:focus-visible { outline: 3px solid #b06000; outline-offset: 3px; }
@@ -35,9 +39,29 @@ html[data-ra-theme="dark"] #ra-theme-toggle {
   background: #2b3830;
   border-color: #718e79;
 }
+/* The desktop logo sets the height of the control row's grid. */
+@media (min-width: 51rem) {
+  div#ramblersheader:has(> a > #ralogo):has(> .ra-title-tools) {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: stretch;
+    padding-bottom: 8px;
+  }
+  #ramblersheader:has(> .ra-title-tools) > a:has(> #ralogo) {
+    display: flex;
+    align-items: flex-end;
+  }
+  #ramblersheader:has(> a > #ralogo) > .ra-title-tools {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 20px 0 0;
+  }
+  #ramblersheader .ra-title-tools #ramblerstitle { line-height: 1.1; }
+}
 @media (max-width: 50.99rem) {
   /* Leave space for the hamburger and keep the switch visible on narrow screens. */
-  .ra-title-tools { margin: 5px 0 0 55px; gap: 0.25rem 0.75rem; }
+  .ra-title-tools { margin: 5px 0 8px 55px; }
   .ra-title-tools #ramblerstitle { padding-right: 0.25rem; }
 }
 @media print { #ra-theme-toggle { display: none; } }

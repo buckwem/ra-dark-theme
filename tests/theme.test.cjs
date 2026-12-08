@@ -37,7 +37,7 @@ function runtime({config={enabled:true, defaultTheme:'system'}, saved=null, dark
   const localStorage={getItem:key=>{if(storageBlocked)throw Error('blocked');return storage.get(key)??null;},
     setItem:(key,value)=>{if(storageBlocked)throw Error('blocked');storage.set(key,value);},
     removeItem:key=>{if(storageBlocked)throw Error('blocked');storage.delete(key);}};
-  const context=vm.createContext({document,window,localStorage,
+  const context=vm.createContext({document,window,localStorage,Event,
     MutationObserver:class{constructor(callback){observers.push(callback);}observe(){}}});
   if(config?.enabled)vm.runInContext(bootstrap,context);
   const earlyTheme=document.documentElement.dataset.raTheme;
@@ -84,7 +84,8 @@ test('tab storage updates and clear events follow the configured fallback',()=>{
   r.storageChange(null,null);assert.equal(r.theme(),'dark');
 });
 test('header placement retains the title and duplicate scripts create only one switch',()=>{
-  const r=runtime();assert.equal(r.title.parentNode.className,'ra-title-tools');assert.equal(r.button().parentNode,r.title.parentNode);
+  const r=runtime();assert.equal(r.title.parentNode.className,'ra-title-tools');assert.equal(r.title.parentNode.children[1].id,'ra-header-controls');
+  assert.equal(r.title.parentNode.children[1].children[0],r.button());
   r.load();assert.equal(r.elements().filter(n=>n.id==='ra-theme-toggle').length,1);
 });
 test('missing headers fall back to a corner and fixed positions honour configuration',()=>{

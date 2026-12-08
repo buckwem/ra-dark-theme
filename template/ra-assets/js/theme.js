@@ -69,7 +69,11 @@
         const tools = document.createElement('div');
         tools.className = 'ra-title-tools';
         heading.before(tools);
-        tools.append(heading, button);
+        const controls = document.createElement('div');
+        controls.id = 'ra-header-controls';
+        controls.append(button);
+        tools.append(heading, controls);
+        document.dispatchEvent(new Event('ra-header-controls-ready'));
       } else {
         button.dataset.position = config.position === 'bottom-left' ? 'bottom-left' : 'bottom-right';
         document.body.append(button);

@@ -6,7 +6,7 @@ Select **Base Outline → Page Settings → RA Dark Theme**.
 | Setting | Initial value | Effect |
 | --- | --- | --- |
 | Default theme | Dark | Choose Light, Dark or Device preference; saved visitor choices take precedence. |
-| Show light/dark switch | Yes | Show the compact button beside the site title, with a corner fallback. |
+| Show light/dark switch | Yes | Show the compact button below the start of the site title, with a corner fallback. |
 | Match weather widget colours | Yes | Match an existing WeatherWidget.io forecast to the current palette. |
 
 Click **Save Page Settings**. A specific outline can override inherited settings.

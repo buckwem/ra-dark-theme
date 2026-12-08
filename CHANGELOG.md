@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0-beta6 (8 December 2026)
+
+- Align the compact light/dark and festive controls with the bottom of the Ramblers logo.
+
 ## 0.2.0-beta5 (25 November 2026)
 
 - Fixed dark-mode surfaces and text in Ramblers walk-details popups inserted outside the main page container. Map imagery and markers retain their original colours. Removed the dark override from Leaflet information popups so their text boxes use the original light styling.
